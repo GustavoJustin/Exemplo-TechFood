@@ -1,0 +1,154 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#topo-loja {
+    background-color: #2c3e50;
+    color: #ffff;
+    padding: 20px;
+    text-align: center;
+}
+
+#bt_menu, #label_menu {
+    display: none;
+}
+
+#menu ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+/* Utiliza o display: inline-block, para o itens ficarem um do lado do outro */
+#menu li {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+#menu a {
+    color: #f1c40f;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.titulo-secao {
+    text-align: center;
+    margin-top: 40px;
+    color: #2c3e50;
+}
+
+.vitrine-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.preco {
+    display: block;
+    color: #e67e22;
+    font-weight: bold;
+    margin: 10px 0px;
+}
+
+.bt_pedido {
+    background-color: #27ae60;
+    color: #ffff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+}
+
+#rodape {
+    background-color: #2c3e50;
+    color: #ffff;
+    padding: 30px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+@media screen {
+    #topo-loja h1 {
+        /* Alterar o espaco entre as letras */
+        letter-spacing: 2px;
+    }
+}
+
+/* Teste do only */
+/* 
+    @media only screen and (max-width: 480px) {
+    h1 {
+        font-size: 1.2rem;
+    }
+} */
+
+/* Tela Tablet */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+    .vitrine-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tela Celular */
+@media screen and (max-width: 600px), (orientation: portrait) {
+    
+    /* Menu responsível */
+    #label_menu {
+        display: block;
+        font-size: 2.5rem;
+        color: #f1c40f;
+        margin-top: 10px;
+    }
+
+    #label_menu:hover {
+        cursor: pointer;
+    }
+
+    #menu li {
+        display: block;
+        margin: 15px 0;
+        border-bottom: 1px solid #445a72;
+        padding-bottom: 10px;
+    }
+
+    /* Verificando se o bt_menu esta clicado e se tem irmao #menu */
+    #bt_menu:checked ~ #menu ul {
+        display: block;
+        padding: 10px 0;
+    }
+
+    .vitrine-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .desc {
+        display: none;
+    }
+
+    #menu ul {
+        display: none;
+    } 
+}
+
+@media not screen {
+    #menu, #bt_pedido, #label_menu, #bt_menu {
+        display: none;
+    }
+}
